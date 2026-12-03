@@ -1,0 +1,8 @@
+{
+  "name": "EVENT PRO",
+  "description": "CREATE. ORGANIZE. CELEBRATE. Plateforme digitale d'organisation, de gestion, de promotion et de réservation d'événements à Casablanca et au Maroc.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
