@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Language } from '../types';
+import { BrandLogo } from './BrandLogo';
 
 interface LoadingScreenProps {
   lang: Language;
@@ -121,10 +122,8 @@ export function LoadingScreen({
 
         {/* Centered Brand Mark */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-          <span className="font-display text-3xl sm:text-[2.15rem] font-bold tracking-[0.14em] text-[#F5F2EB] leading-none">
-            EVENT PRO
-          </span>
-          <span className="font-mono-tabular text-[9px] tracking-[0.24em] text-[#D4AF37] mt-2.5">
+          <BrandLogo variant="stacked" size="lg" />
+          <span className="font-mono-tabular text-[9px] tracking-[0.22em] text-[#D4AF37] mt-3">
             CREATE. ORGANIZE. CELEBRATE.
           </span>
         </div>

@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, X } from 'lucide-react';
 import { UI_COPY } from '../i18n/translations';
 import type { Language } from '../types';
+import { BrandLogo } from './BrandLogo';
 
 interface WelcomeModalProps {
   open: boolean;
@@ -50,11 +51,9 @@ export function WelcomeModal({
         {/* Top Bar with Brand & Language Switcher */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] bg-[#0B0B0D]">
           <div className="flex items-center gap-3">
-            <span className="font-display text-lg font-bold tracking-[0.08em] text-[#F5F2EB]">
-              EVENT PRO
-            </span>
-            <span aria-hidden="true" className="text-white/20">·</span>
-            <span className="font-mono-tabular text-[10px] tracking-[0.18em] text-[#D4AF37]">
+            <BrandLogo variant="horizontal" size="sm" />
+            <span aria-hidden="true" className="hidden sm:inline text-white/20">·</span>
+            <span className="hidden sm:inline font-mono-tabular text-[10px] tracking-[0.18em] text-[#D4AF37]">
               CREATE. ORGANIZE. CELEBRATE.
             </span>
           </div>

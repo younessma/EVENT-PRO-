@@ -3,6 +3,8 @@ import { Menu, User, X } from 'lucide-react';
 import { AuthModal } from './components/AuthModal';
 import { BookingModal } from './components/BookingModal';
 import { BookingsView } from './components/BookingsView';
+import { BrandKitModal } from './components/BrandKitModal';
+import { BrandLogo } from './components/BrandLogo';
 import { DiscoverView } from './components/DiscoverView';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ProvidersView } from './components/ProvidersView';
@@ -63,6 +65,7 @@ export default function App() {
   const [bookingTarget, setBookingTarget] = useState<EventItem | null>(null);
   const [quoteTarget, setQuoteTarget] = useState<QuoteTarget | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [brandKitOpen, setBrandKitOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const t = UI_COPY[lang];
@@ -173,13 +176,14 @@ export default function App() {
       {/* Strict 3-Zone Top Navigation Header */}
       <header className="sticky top-0 z-40 bg-[#0B0B0D]/95 backdrop-blur-md border-b border-white/[0.08]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-element Brand Wordmark */}
+          {/* Zone 1: Single-element Brand Logo */}
           <button
             type="button"
             onClick={() => setSection('discover')}
-            className="font-display text-2xl font-bold tracking-[0.06em] text-[#F5F2EB] whitespace-nowrap shrink-0 hover:text-[#D4AF37] transition-colors"
+            aria-label="EVENT PRO"
+            className="whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded"
           >
-            EVENT PRO
+            <BrandLogo variant="horizontal" size="md" />
           </button>
 
           {/* Zone 2: 5 concise single-line nav links */}
@@ -399,14 +403,23 @@ export default function App() {
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-white/[0.08] bg-[#0B0B0D] mt-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs text-[#A19E95]">
-          <div className="space-y-2">
-            <p className="font-display text-xl font-bold text-[#F5F2EB] tracking-[0.06em]">
-              EVENT PRO
-            </p>
+          <div className="space-y-2.5">
+            <BrandLogo variant="horizontal" size="md" />
             <p className="font-mono-tabular text-[11px] tracking-[0.18em] text-[#D4AF37]">
               {t.footer.tagline}
             </p>
             <p>{t.footer.hq}</p>
+            <button
+              type="button"
+              onClick={() => setBrandKitOpen(true)}
+              className="text-xs text-[#D4AF37] hover:underline pt-0.5"
+            >
+              {lang === 'ar'
+                ? 'الهوية البصرية والشعار (3D / SVG)'
+                : lang === 'en'
+                  ? 'Brand Identity & Logo Assets (3D / SVG)'
+                  : 'Identité de Marque & Logo (3D / SVG)'}
+            </button>
           </div>
 
           <div className="space-y-2">
@@ -507,6 +520,11 @@ export default function App() {
             defaultCity: city === 'all' ? 'casablanca' : city,
           })
         }
+      />
+      <BrandKitModal
+        open={brandKitOpen}
+        lang={lang}
+        onClose={() => setBrandKitOpen(false)}
       />
     </div>
   );
